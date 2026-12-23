@@ -1,0 +1,43 @@
+{
+    "dataset_size": 500,
+    "development_size": 400,
+    "test_size": 100,
+    "results": [
+        {
+            "model": "sentence-transformers/all-MiniLM-L6-v2",
+            "embedding_dimension": 384,
+            "development_records": 400,
+            "test_records": 100,
+            "top_k": 5,
+            "embedding_time_seconds": 0.588,
+            "average_retrieval_latency_ms": 0.687,
+            "domain_accuracy": 0.95,
+            "sub_domain_accuracy": 0.27,
+            "risk_tier_accuracy": 0.45
+        },
+        {
+            "model": "BAAI/bge-small-en-v1.5",
+            "embedding_dimension": 384,
+            "development_records": 400,
+            "test_records": 100,
+            "top_k": 5,
+            "embedding_time_seconds": 1.086,
+            "average_retrieval_latency_ms": 0.708,
+            "domain_accuracy": 1.0,
+            "sub_domain_accuracy": 0.3,
+            "risk_tier_accuracy": 0.44
+        },
+        {
+            "model": "intfloat/e5-base-v2",
+            "embedding_dimension": 768,
+            "development_records": 400,
+            "test_records": 100,
+            "top_k": 5,
+            "embedding_time_seconds": 3.911,
+            "average_retrieval_latency_ms": 1.312,
+            "domain_accuracy": 1.0,
+            "sub_domain_accuracy": 0.31,
+            "risk_tier_accuracy": 0.43
+        }
+    ]
+}

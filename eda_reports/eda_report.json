@@ -1,0 +1,73 @@
+{
+    "data_quality": {
+        "total_records": 500,
+        "missing_values": {
+            "risk_tier": 0,
+            "name": 0,
+            "id": 0,
+            "description": 0,
+            "purpose": 0,
+            "sub_domain": 0,
+            "domain": 0
+        },
+        "duplicate_ids": 0,
+        "duplicate_names": 0
+    },
+    "governance": {
+        "invalid_risk_tiers": 0,
+        "missing_domains": 0,
+        "missing_subdomains": 0,
+        "unique_domain_subdomain_pairs": 25,
+        "subdomains_in_multiple_domains": []
+    },
+    "distributions": {
+        "domain_distribution": {
+            "Financial & Credit Risk": 130,
+            "Customer & Retail Banking": 120,
+            "Compliance & Financial Crime": 105,
+            "Payments & Treasury Operations": 85,
+            "Wealth & Institutional Advisory": 60
+        },
+        "subdomain_distribution": {
+            "Credit Scoring": 48,
+            "Customer Master": 44,
+            "AML Monitoring": 38,
+            "Real-Time Payments": 28,
+            "Market Risk": 26,
+            "Liquidity": 26,
+            "Digital Channels": 24,
+            "Deposit Products": 24,
+            "Fraud Prevention": 21,
+            "Sanctions Screening": 21,
+            "Portfolio Analytics": 20,
+            "Cross-Border Wires": 18,
+            "Liquidity Clearing": 17,
+            "Capital Stress": 15,
+            "Loan Servicing": 15,
+            "Churn & Retention": 14,
+            "Personalization": 14,
+            "Regulatory Audit": 13,
+            "Data Privacy": 12,
+            "ESG & Sustainability": 12,
+            "Fiduciary Suitability": 12,
+            "ISO 20022": 11,
+            "Merchant Acquiring": 11,
+            "Client Reporting": 8,
+            "Order Execution": 8
+        },
+        "risk_tier_distribution": {
+            "Tier 1": 219,
+            "Tier 2": 194,
+            "Tier 3": 87
+        }
+    },
+    "semantic_readiness": {
+        "average_semantic_text_length": 77.8,
+        "average_semantic_word_count": 10.11,
+        "min_semantic_word_count": 8,
+        "max_semantic_word_count": 13,
+        "duplicate_semantic_texts": 0,
+        "vocabulary_size": 1033,
+        "lexical_diversity": 0.2027
+    }
+}

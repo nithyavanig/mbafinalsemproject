@@ -1,0 +1,284 @@
+{
+  "version": "1.1",
+  "source_document": "EnterpriseBanking_Risk_Tier_Rulebook.pdf",
+  "weights": {
+    "R1": 0.3,
+    "R2": 0.25,
+    "R3": 0.2,
+    "R4": 0.15,
+    "TECH": 0.1
+  },
+  "thresholds": {
+    "tier_1": 2.4,
+    "tier_2": 1.6
+  },
+  "mandatory_overrides": {
+    "tier_1": ["R1", "R2", "R4"]
+  },
+  "evidence_rules": [
+    {
+      "id": "R1",
+      "score": 3,
+      "patterns": [
+        "\\bCECL\\b",
+        "\\bCCAR\\b",
+        "\\bDFAST\\b",
+        "\\bSAR filing\\b",
+        "\\bBasel III\\b",
+        "\\bLCR filing\\b",
+        "\\bNSFR filing\\b",
+        "\\bCall Reports\\b"
+      ]
+    },
+    {
+      "id": "R1",
+      "score": 2,
+      "patterns": [
+        "\\binternal audit\\b",
+        "\\baudit readiness\\b",
+        "\\bregulatory readiness\\b",
+        "\\bcompliance reconciliation\\b"
+      ]
+    },
+    {
+      "id": "R2",
+      "score": 3,
+      "patterns": [
+        "\\bautomatically blocks?\\b",
+        "\\bauto.block(?:ing)?\\b",
+        "\\bautomated underwriting\\b",
+        "\\bautomated credit approval\\b",
+        "\\bautonomous trading\\b",
+        "\\bwithout human approval\\b",
+        "\\bwithout human sign.off\\b"
+      ]
+    },
+    {
+      "id": "R2",
+      "score": 2,
+      "patterns": [
+        "\\bhuman.in.the.loop\\b",
+        "\\bhuman review\\b",
+        "\\bmanual approval\\b",
+        "\\bcredit memo draft\\b",
+        "\\bKYC alert summarization\\b",
+        "\\bnext best action\\b"
+      ]
+    },
+    {
+      "id": "R3",
+      "score": 3,
+      "patterns": [
+        "\\bmaterial capital exposure\\b",
+        "\\bmaterial liquidity exposure\\b",
+        "\\bcapital stress\\b",
+        "\\bcapital adequacy\\b"
+      ]
+    },
+    {
+      "id": "R3",
+      "score": 2,
+      "patterns": [
+        "\\bmoderate financial impact\\b",
+        "\\bbusiness.line limits\\b",
+        "\\bmanual financial review\\b"
+      ]
+    },
+    {
+      "id": "R4",
+      "score": 3,
+      "patterns": [
+        "\\bunmasked PII\\b",
+        "\\braw sensitive PII\\b",
+        "\\baccount credentials\\b",
+        "\\bpayment card data\\b",
+        "\\bbiometric data\\b"
+      ]
+    },
+    {
+      "id": "R4",
+      "score": 2,
+      "patterns": [
+        "\\bpseudonymized\\b",
+        "\\btokenized customer\\b",
+        "\\bmasked customer data\\b",
+        "\\baggregated customer profiles\\b"
+      ]
+    },
+    {
+      "id": "R4",
+      "score": 1,
+      "patterns": [
+        "\\bsynthetic data only\\b",
+        "\\banonymized data only\\b",
+        "\\bpublic data only\\b",
+        "\\bmetadata only\\b"
+      ]
+    },
+    {
+      "id": "R5",
+      "score": 3,
+      "patterns": [
+        "\\bblack.box AI\\b",
+        "\\bagentic AI\\b",
+        "\\bautonomous AI agent\\b"
+      ]
+    },
+    {
+      "id": "R5",
+      "score": 2,
+      "patterns": [
+        "\\bGenAI copilot\\b",
+        "\\bsupervised learning\\b",
+        "\\bmachine learning model\\b"
+      ]
+    },
+    {
+      "id": "R5",
+      "score": 1,
+      "patterns": [
+        "\\bstatic dashboard\\b",
+        "\\bdeterministic rule engine\\b",
+        "\\bdescriptive BI\\b"
+      ]
+    },
+    {
+      "id": "R6",
+      "score": 3,
+      "patterns": [
+        "\\breal.time payment routing\\b",
+        "\\bautomated wire release\\b",
+        "\\birreversible execution\\b"
+      ]
+    },
+    {
+      "id": "R6",
+      "score": 2,
+      "patterns": [
+        "\\bdaily batch\\b",
+        "\\bexception queue\\b",
+        "\\bnear.real.time processing\\b"
+      ]
+    },
+    {
+      "id": "R6",
+      "score": 1,
+      "patterns": [
+        "\\bmonthly reporting\\b",
+        "\\bweekly reporting\\b",
+        "\\bfully reversible\\b"
+      ]
+    }
+  ],
+  "domain_floors": [
+    {
+      "id": "D1",
+      "domain": "Financial & Credit Risk",
+      "tier": 1,
+      "patterns": [
+        "\\bCECL\\b",
+        "\\bCCAR\\b",
+        "\\bDFAST\\b",
+        "\\bBasel III\\b",
+        "\\bcapital stress\\b",
+        "\\bautomated underwriting\\b"
+      ]
+    },
+    {
+      "id": "D1",
+      "domain": "Financial & Credit Risk",
+      "tier": 2,
+      "patterns": [
+        "\\bloan servicing\\b",
+        "\\bportfolio optimization\\b",
+        "\\bwatchlist dashboard\\b",
+        "\\bcollateral valuation\\b"
+      ]
+    },
+    {
+      "id": "D2",
+      "domain": "Compliance & Financial Crime",
+      "tier": 1,
+      "patterns": [
+        "\\bSAR filing\\b",
+        "\\bsanctions blocking\\b",
+        "\\bautomated sanctions screening\\b",
+        "\\bAML alert suppression\\b",
+        "\\bautomated KYC onboarding\\b"
+      ]
+    },
+    {
+      "id": "D2",
+      "domain": "Compliance & Financial Crime",
+      "tier": 2,
+      "patterns": [
+        "\\bPII governance\\b",
+        "\\baudit readiness\\b",
+        "\\bKYC alert summarization\\b",
+        "\\bregulatory change management\\b"
+      ]
+    },
+    {
+      "id": "D3",
+      "domain": "Payments & Treasury Operations",
+      "tier": 1,
+      "patterns": [
+        "\\breal.time payment routing\\b",
+        "\\blive settlement\\b",
+        "\\bfraud auto.blocking\\b",
+        "\\bLCR filing\\b",
+        "\\bNSFR filing\\b"
+      ]
+    },
+    {
+      "id": "D3",
+      "domain": "Payments & Treasury Operations",
+      "tier": 2,
+      "patterns": [
+        "\\bISO 20022 migration\\b",
+        "\\bsettlement reconciliation\\b",
+        "\\blatency optimization\\b"
+      ]
+    },
+    {
+      "id": "D4",
+      "domain": "Customer & Retail Banking",
+      "tier": 1,
+      "patterns": [
+        "\\bautomated customer pricing\\b",
+        "\\bchatbot executing transactions\\b",
+        "\\bautomated financial advice\\b"
+      ]
+    },
+    {
+      "id": "D4",
+      "domain": "Customer & Retail Banking",
+      "tier": 2,
+      "patterns": [
+        "\\bchurn prediction\\b",
+        "\\bnext best action\\b",
+        "\\bomni.channel personalization\\b"
+      ]
+    },
+    {
+      "id": "D5",
+      "domain": "Wealth & Institutional Advisory",
+      "tier": 1,
+      "patterns": [
+        "\\bautonomous portfolio rebalancing\\b",
+        "\\bautomated suitability override\\b",
+        "\\btax.loss harvesting trade execution\\b"
+      ]
+    },
+    {
+      "id": "D5",
+      "domain": "Wealth & Institutional Advisory",
+      "tier": 2,
+      "patterns": [
+        "\\bclient reporting\\b",
+        "\\bESG scoring\\b",
+        "\\bportfolio analytics\\b"
+      ]
+    }
+  ]
+}
